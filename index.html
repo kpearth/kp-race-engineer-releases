@@ -91,16 +91,45 @@
   @keyframes pulse { 50% { outline-color: rgba(255,210,63,.35); } }
   .tip { display: block; font-size: 12px; color: #ffd23f; font-weight: 600; margin-top: 4px; font-family: "Prompt", sans-serif; }
 
-  /* ---- ภาพจำลองหน้าตั้งค่าเสียงของ iRacing ---- */
+  /* ---- ภาพจำลองหน้า Settings → Audio → AI Spotter ของ iRacing (ตามภาพจริงจาก Joonchun 2026-11-16) ---- */
   .ir {
-    width: 300px; background: #0e1116; border: 1px solid #2c323c; border-radius: 6px; padding: 14px 16px;
-    font-family: "Montserrat", "Prompt", sans-serif; font-size: 13px; color: #d9dde3;
+    width: 100%; max-width: 560px; background: #16181c; border: 1px solid #2c3038; border-radius: 8px; overflow: hidden;
+    font-family: "Montserrat", "Prompt", sans-serif; font-size: 12.5px; color: #d7dae0;
   }
-  .ir .tabs { display: flex; gap: 14px; font-size: 12px; color: #7d8590; border-bottom: 1px solid #2c323c; padding-bottom: 6px; margin-bottom: 10px; }
-  .ir .tabs b { color: #fff; border-bottom: 2px solid #e8402f; padding-bottom: 5px; }
-  .ir .opt { display: flex; align-items: center; gap: 10px; padding: 5px 0; }
-  .ir .box { width: 15px; height: 15px; border: 1px solid #7d8590; border-radius: 3px; display: grid; place-items: center; font-size: 11px; }
-  .ir .box.on { background: #3a7bd5; border-color: #3a7bd5; color: #fff; }
+  .ir .top { padding: 10px 14px 0; font-weight: 800; color: #f5c518; letter-spacing: .5px; }
+  .ir .tabs { display: flex; gap: 16px; padding: 8px 14px 0; font-size: 12px; color: #c9ccd3; border-bottom: 1px solid #2c3038; flex-wrap: wrap; }
+  .ir .tabs span { padding-bottom: 7px; }
+  .ir .tabs b { color: #fff; padding-bottom: 6px; border-bottom: 2px solid #2f6fe0; }
+  .ir .body { display: grid; grid-template-columns: 130px 1fr; }
+  .ir .menu { border-right: 1px solid #2c3038; padding: 10px 12px; font-size: 11.5px; color: #9aa0aa; line-height: 2; }
+  .ir .menu .on { color: #fff; font-weight: 700; }
+  .ir .pane { padding: 10px 14px 14px; }
+  .ir .pane .h { color: #f5c518; font-weight: 800; font-size: 17px; margin-bottom: 6px; }
+  .ir .opt { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 8px; border-bottom: 1px solid #23262c; }
+  .ir .sw { display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; }
+  .ir .sw i { width: 26px; height: 14px; border-radius: 8px; background: #3b3f47; position: relative; display: inline-block; }
+  .ir .sw i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 10px; height: 10px; border-radius: 50%; background: #fff; }
+  .ir .sw.on i { background: #2f6fe0; }
+  .ir .sw.on i::after { left: 14px; }
+  .ir .sw { position: relative; }
+  .ir .cursor { position: absolute; left: 12px; top: 8px; width: 14px; height: 20px; filter: drop-shadow(0 1px 1px rgba(0,0,0,.6)); }
+  .ir .dim { opacity: .55; }
+
+  /* ---- เน้นเรื่องปิด spotter ของเกม (Joonchun 2026-11-16: ผู้ใช้มักลืม) ---- */
+  :root { --warn: #f2b33d; --warn-bg: #2b2213; }
+  .warnbox {
+    display: flex; gap: 14px; align-items: flex-start; text-align: left; max-width: 620px; margin: 24px auto 0;
+    background: var(--warn-bg); border: 2px solid var(--warn); border-radius: 16px; padding: 14px 18px; color: var(--strong);
+  }
+  .warnbox .ico { font-size: 28px; line-height: 1; }
+  .warnbox b { color: var(--warn); }
+  .warnbox a { color: var(--warn); font-weight: 600; }
+  .warnbox p { margin: 2px 0 0; color: var(--text); font-size: 15px; }
+  .step.important .num { background: var(--warn); color: #1b1300; }
+  .step.important > .card { border: 2px solid var(--warn); background: linear-gradient(180deg, var(--warn-bg), var(--panel) 60%); }
+  .must { display: inline-block; background: var(--warn); color: #1b1300; font-size: 13px; font-weight: 700;
+          padding: 2px 10px; border-radius: 12px; margin-bottom: 8px; }
+  .why { margin-top: 10px; padding: 10px 14px; border-radius: 12px; background: rgba(242,179,61,.08); color: var(--strong); }
 
   /* ---- after install / footer ---- */
   .discord {
@@ -204,21 +233,31 @@
       </div>
     </div>
 
-    <div class="step">
+    <div class="step important" id="spotter">
       <div class="num">3</div>
       <div class="card">
-        <h3>ปิดเสียง spotter ภาษาอังกฤษของ iRacing</h3>
-        <p>ไม่อย่างนั้นจะพูดชนกับสปอตเตอร์ไทย ทำครั้งเดียวจบ</p>
-        <p>ใน iRacing: <b class="latin">Setting → Audio</b> → เอาติ๊ก <b class="latin">Enable spotter</b> (หรือ AI spotter) ออก</p>
+        <span class="must">สำคัญมาก ห้ามข้าม</span>
+        <h3>ปิด Spotter ภาษาอังกฤษของ iRacing</h3>
+        <div class="why">ถ้าไม่ปิด: ตอนรถมาข้างๆ จะได้ยิน <b>"Car left"</b> กับ <b>"รถซ้าย"</b> พูดทับกัน
+          ฟังไม่ทันทั้งสองภาษา และเสียงไทยจะถูกกลบ ทำครั้งเดียว เกมจำไว้ตลอด</div>
+        <p>ใน iRacing: <b class="latin">Settings → Audio → AI Spotter</b> → ปิดสวิตช์ <b class="latin">Enable Spotter</b> ให้เป็น <b class="latin">Off</b></p>
         <div class="pics">
-          <div class="ir" aria-label="ภาพจำลอง: เอาติ๊ก Enable spotter ออก">
-            <div class="tabs"><span>Graphics</span><b>Audio</b><span>Controls</span></div>
-            <div class="opt"><span class="box on">✓</span>Enable sound</div>
-            <div class="opt hl" style="padding:5px 6px"><span class="box"></span>Enable spotter</div>
-            <span class="tip">เอาติ๊กออก</span>
+          <div class="ir" aria-label="ภาพจำลอง: Settings → Audio → AI Spotter ปิด Enable Spotter">
+            <div class="top">⚙ SETTINGS</div>
+            <div class="tabs"><span>Driving</span><span>Keybinds</span><span>Interface</span><span>Display</span><span>Graphics</span><b>Audio</b></div>
+            <div class="body">
+              <div class="menu">Main Audio<br>Voice Chat<br><span class="on">• AI Spotter</span></div>
+              <div class="pane">
+                <div class="h">AI Spotter</div>
+                <div class="opt hl"><span>Enable Spotter</span><span class="sw"><i></i>Off<svg class="cursor" viewBox="0 0 16 22" aria-hidden="true"><path d="M1 1v17l4.5-4.2 3 6.7 3-1.4-3-6.6H14z" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/></svg></span></div>
+                <span class="tip">ปิดตรงนี้ ให้เป็น Off</span>
+                <div class="opt dim"><span>Spotter Voice</span><span class="sw on"><i></i>On</span></div>
+                <div class="opt dim"><span>Pit Box Countdown</span><span class="sw on"><i></i>On</span></div>
+              </div>
+            </div>
           </div>
         </div>
-        <p class="note" style="margin-top:10px">ภาพจำลอง ชื่อเมนูจริงอาจต่างเล็กน้อยตามเวอร์ชันของ iRacing</p>
+        <p class="note" style="margin-top:10px">ภาพจำลองจากหน้าตั้งค่าจริงของ iRacing (หรือปิดแค่ <b class="latin">Spotter Voice</b> ก็ได้)</p>
       </div>
     </div>
   </div>
@@ -229,6 +268,7 @@
     <h2>เริ่มใช้งาน</h2>
     <div class="grid">
       <div class="card"><h3>1. เปิดโปรแกรม กด "เริ่ม"</h3><p>กด "ทดสอบเสียง" ก่อนก็ได้ ว่าได้ยินชัดในหูฟัง</p></div>
+      <div class="card" style="border-color: var(--warn)"><h3>🔇 ปิด Spotter ในเกมแล้วหรือยัง?</h3><p>เช็กอีกครั้งก่อนลงแข่ง ถ้ายังได้ยินเสียงอังกฤษ <a href="#spotter">ดูวิธีปิด</a></p></div>
       <div class="card"><h3>2. เข้าเกม แล้วขับได้เลย</h3><p>โปรแกรมเชื่อมต่อกับ iRacing เอง ย่อหน้าต่างไว้ได้</p></div>
       <div class="card"><h3>3. อัปเดตในโปรแกรม</h3><p>มีเวอร์ชันใหม่ โปรแกรมจะบอกเอง กด "อัปเดตเลย" ครั้งเดียว ไม่ต้องโหลดใหม่</p></div>
     </div>
