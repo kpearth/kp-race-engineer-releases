@@ -131,6 +131,17 @@
           padding: 2px 10px; border-radius: 12px; margin-bottom: 8px; }
   .why { margin-top: 10px; padding: 10px 14px; border-radius: 12px; background: rgba(242,179,61,.08); color: var(--strong); }
 
+  /* ---- ชุมชน iRacing Community Thailand (กลุ่มที่เปิดตัว) ---- */
+  .community {
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 8px 18px 8px 10px;
+    border-radius: 30px; background: var(--panel); border: 1px solid var(--border); color: var(--text);
+    text-decoration: none; font-size: 14px; transition: border-color .15s;
+  }
+  .community:hover { border-color: #1877f2; }
+  .community .fb { width: 28px; height: 28px; border-radius: 50%; background: #1877f2; display: grid; place-items: center; }
+  .community .fb svg { width: 16px; height: 16px; }
+  .community b { color: var(--strong); }
+
   /* ---- after install / footer ---- */
   .discord {
     display: inline-flex; align-items: center; gap: 10px; background: var(--discord); color: #fff; text-decoration: none;
@@ -173,6 +184,10 @@
       <span class="badge">อัปเดตในโปรแกรมได้เอง</span>
       <span class="badge">BETA</span>
     </div>
+    <a class="community" href="https://www.facebook.com/share/g/19uLmsMEWW/" target="_blank" rel="noopener">
+      <span class="fb"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V9c0-.6.4-1 1-1z"/></svg></span>
+      <span><b>iRacing Community Thailand</b></span>
+    </a>
   </div>
 </header>
 
