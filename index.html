@@ -11,7 +11,7 @@
 <link rel="icon" href="kp_logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   /* สีเดียวกับธีมมืดของโปรแกรม (thai_engineer/ui/theme.py) */
   :root {
@@ -19,48 +19,52 @@
     --text: #b8bcc3; --strong: #f2f4f7; --muted: #8d929a; --accent: #e9a04e;
     --start: #1f9e62; --start-hover: #26b472; --ok: #5cc28c; --control: #2ad4bd;
     --ms-blue: #0f5aa8; --discord: #5865f2;
+    --side: #111316; --shade: #202328; --focus: #6aa6e8; --preview: #4f86c9;
+    --radius: 10px;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0; background: var(--bg); color: var(--text);
-    font-family: "Prompt", "Leelawadee UI", "Tahoma", sans-serif; font-size: 16px; line-height: 1.65;
+    font-family: "Montserrat", "Prompt", "Leelawadee UI", "Segoe UI", "Tahoma", sans-serif;
+    font-size: 16px; font-weight: 400; line-height: 1.65;
   }
   a { color: var(--control); }
   .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
-  h1, h2, h3 { color: var(--strong); line-height: 1.3; margin: 0; }
+  h1, h2, h3 { color: var(--strong); line-height: 1.3; margin: 0; font-weight: 600; }
+  b, strong { font-weight: 600; }
   .latin { font-family: "Montserrat", "Prompt", sans-serif; }
 
   /* ---- hero ---- */
   header.hero {
     padding: 56px 0 44px; text-align: center;
-    background: radial-gradient(ellipse at top, #1f2a26 0%, var(--bg) 70%);
+    background: var(--side);
     border-bottom: 1px solid var(--border);
   }
-  .logo { width: 112px; height: 112px; border-radius: 26px; }
-  .brand { font-size: 40px; font-weight: 800; letter-spacing: .5px; margin-top: 14px; }
+  .logo { width: 112px; height: 112px; border-radius: 22px; }
+  .brand { font-size: 40px; font-weight: 700; letter-spacing: .5px; margin-top: 14px; }
   .tag { font-size: 20px; color: var(--strong); margin: 6px 0 2px; font-weight: 500; }
   .sub { color: var(--muted); margin: 0 auto; max-width: 560px; }
   .dl {
     display: inline-flex; align-items: center; gap: 12px; margin-top: 28px;
-    background: var(--start); color: #fff; text-decoration: none; font-size: 22px; font-weight: 700;
-    padding: 18px 44px; border-radius: 40px; box-shadow: 0 10px 30px rgba(31,158,98,.28);
+    background: var(--start); color: #fff; text-decoration: none; font-size: 22px; font-weight: 600;
+    padding: 16px 48px; border-radius: var(--radius); box-shadow: 0 8px 24px rgba(31,158,98,.25);
     transition: background .15s, transform .15s;
   }
   .dl:hover { background: var(--start-hover); transform: translateY(-1px); }
   .dl svg { width: 26px; height: 26px; }
   .meta { color: var(--muted); font-size: 14px; margin-top: 12px; }
-  .meta b { color: var(--text); font-weight: 600; }
+  .meta b { color: var(--text); font-weight: 500; }
   .badges { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
-  .badge { font-size: 13px; padding: 4px 12px; border-radius: 20px; background: var(--panel2); border: 1px solid var(--border); }
+  .badge { font-size: 13px; padding: 4px 12px; border-radius: 8px; background: var(--panel); border: 1px solid var(--border); }
 
   /* ---- sections ---- */
   section { padding: 48px 0 8px; }
   section h2 { font-size: 26px; margin-bottom: 6px; }
   section > .wrap > p.lead { color: var(--muted); margin: 0 0 22px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
-  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; }
-  .card h3 { font-size: 17px; margin-bottom: 4px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; }
+  .card h3 { font-size: 16px; margin-bottom: 4px; color: var(--control); }
   .card p { margin: 0; color: var(--text); font-size: 15px; }
   .say { color: var(--accent); font-weight: 500; }
 
@@ -68,9 +72,9 @@
   .step { display: grid; grid-template-columns: 52px 1fr; gap: 16px; margin-bottom: 18px; }
   .num {
     width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center;
-    background: var(--start); color: #fff; font-size: 22px; font-weight: 700; font-family: "Montserrat", sans-serif;
+    background: var(--start); color: #fff; font-size: 22px; font-weight: 600; font-family: "Montserrat", sans-serif;
   }
-  .step .card h3 { font-size: 19px; margin-bottom: 6px; }
+  .step .card h3 { font-size: 19px; margin-bottom: 6px; color: var(--strong); }
   .step .card p + p { margin-top: 8px; }
   .note { color: var(--muted); font-size: 14px; }
   .pics { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 14px; align-items: flex-start; }
@@ -89,22 +93,22 @@
   .ss .btn.dim { background: rgba(255,255,255,.12); }
   .hl { outline: 3px solid #ffd23f; outline-offset: 3px; border-radius: 2px; animation: pulse 1.6s infinite; }
   @keyframes pulse { 50% { outline-color: rgba(255,210,63,.35); } }
-  .tip { display: block; font-size: 12px; color: #ffd23f; font-weight: 600; margin-top: 4px; font-family: "Prompt", sans-serif; }
+  .tip { display: block; font-size: 12px; color: #ffd23f; font-weight: 500; margin-top: 4px; font-family: "Prompt", sans-serif; }
 
   /* ---- ภาพจำลองหน้า Settings → Audio → AI Spotter ของ iRacing (ตามภาพจริงจาก Joonchun 2026-11-16) ---- */
   .ir {
     width: 100%; max-width: 560px; background: #16181c; border: 1px solid #2c3038; border-radius: 8px; overflow: hidden;
     font-family: "Montserrat", "Prompt", sans-serif; font-size: 12.5px; color: #d7dae0;
   }
-  .ir .top { padding: 10px 14px 0; font-weight: 800; color: #f5c518; letter-spacing: .5px; }
+  .ir .top { padding: 10px 14px 0; font-weight: 700; color: #f5c518; letter-spacing: .5px; }
   .ir .tabs { display: flex; gap: 16px; padding: 8px 14px 0; font-size: 12px; color: #c9ccd3; border-bottom: 1px solid #2c3038; flex-wrap: wrap; }
   .ir .tabs span { padding-bottom: 7px; }
   .ir .tabs b { color: #fff; padding-bottom: 6px; border-bottom: 2px solid #2f6fe0; }
   .ir .body { display: grid; grid-template-columns: 130px 1fr; }
   .ir .menu { border-right: 1px solid #2c3038; padding: 10px 12px; font-size: 11.5px; color: #9aa0aa; line-height: 2; }
-  .ir .menu .on { color: #fff; font-weight: 700; }
+  .ir .menu .on { color: #fff; font-weight: 600; }
   .ir .pane { padding: 10px 14px 14px; }
-  .ir .pane .h { color: #f5c518; font-weight: 800; font-size: 17px; margin-bottom: 6px; }
+  .ir .pane .h { color: #f5c518; font-weight: 700; font-size: 17px; margin-bottom: 6px; }
   .ir .opt { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 8px; border-bottom: 1px solid #23262c; }
   .ir .sw { display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; }
   .ir .sw i { width: 26px; height: 14px; border-radius: 8px; background: #3b3f47; position: relative; display: inline-block; }
@@ -116,25 +120,25 @@
   .ir .dim { opacity: .55; }
 
   /* ---- เน้นเรื่องปิด spotter ของเกม (Joonchun 2026-11-16: ผู้ใช้มักลืม) ---- */
-  :root { --warn: #f2b33d; --warn-bg: #2b2213; }
+  :root { --warn: #2ad4bd; --warn-bg: #10302c; }
   .warnbox {
     display: flex; gap: 14px; align-items: flex-start; text-align: left; max-width: 620px; margin: 24px auto 0;
     background: var(--warn-bg); border: 2px solid var(--warn); border-radius: 16px; padding: 14px 18px; color: var(--strong);
   }
   .warnbox .ico { font-size: 28px; line-height: 1; }
   .warnbox b { color: var(--warn); }
-  .warnbox a { color: var(--warn); font-weight: 600; }
+  .warnbox a { color: var(--warn); font-weight: 500; }
   .warnbox p { margin: 2px 0 0; color: var(--text); font-size: 15px; }
-  .step.important .num { background: var(--warn); color: #1b1300; }
+  .step.important .num { background: var(--warn); color: #0d1f1c; }
   .step.important > .card { border: 2px solid var(--warn); background: linear-gradient(180deg, var(--warn-bg), var(--panel) 60%); }
-  .must { display: inline-block; background: var(--warn); color: #1b1300; font-size: 13px; font-weight: 700;
-          padding: 2px 10px; border-radius: 12px; margin-bottom: 8px; }
-  .why { margin-top: 10px; padding: 10px 14px; border-radius: 12px; background: rgba(242,179,61,.08); color: var(--strong); }
+  .must { display: inline-block; background: var(--warn); color: #0d1f1c; font-size: 13px; font-weight: 600;
+          padding: 2px 10px; border-radius: 6px; margin-bottom: 8px; }
+  .why { margin-top: 10px; padding: 10px 14px; border-radius: 8px; background: rgba(42,212,189,.08); color: var(--strong); }
 
   /* ---- ชุมชน iRacing Community Thailand (กลุ่มที่เปิดตัว) ---- */
   .community {
     display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 8px 18px 8px 10px;
-    border-radius: 30px; background: var(--panel); border: 1px solid var(--border); color: var(--text);
+    border-radius: var(--radius); background: var(--panel); border: 1px solid var(--border); color: var(--text);
     text-decoration: none; font-size: 14px; transition: border-color .15s;
   }
   .community:hover { border-color: #1877f2; }
@@ -145,7 +149,7 @@
   /* ---- after install / footer ---- */
   .discord {
     display: inline-flex; align-items: center; gap: 10px; background: var(--discord); color: #fff; text-decoration: none;
-    padding: 12px 24px; border-radius: 28px; font-weight: 600; margin-top: 10px;
+    padding: 12px 24px; border-radius: var(--radius); font-weight: 500; margin-top: 10px;
   }
   .discord img { width: 22px; height: 22px; }
   footer { margin-top: 56px; padding: 26px 0 40px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; text-align: center; }
