@@ -55,6 +55,8 @@
   .dl svg { width: 26px; height: 26px; }
   .meta { color: var(--muted); font-size: 14px; margin-top: 12px; }
   .meta b { color: var(--text); font-weight: 500; }
+  .alt { color: var(--muted); font-size: 12px; margin-top: 6px; }
+  .alt a { color: var(--muted); }
   .badges { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
   .badge { font-size: 13px; padding: 4px 12px; border-radius: 8px; background: var(--panel); border: 1px solid var(--border); }
 
@@ -175,13 +177,14 @@
     <p class="sub">สปอตเตอร์บอกรถซ้าย/ขวา ธง น้ำมัน ระยะห่าง อันดับ และพิท ทางวิทยุเป็นภาษาไทย ด้วยเสียงคนจริง</p>
 
     <a class="dl" id="download"
-       href="https://github.com/kpearth/kp-race-engineer-releases/releases/latest/download/KP-Race-Engineer-Setup.exe">
+       href="https://kp-download.kp-race-engineer.workers.dev/setup" rel="nofollow">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/>
       </svg>
       ดาวน์โหลดฟรี
     </a>
     <div class="meta" id="meta">สำหรับ Windows 10 / 11 · เวอร์ชันล่าสุด</div>
+    <div class="alt">ถ้าปุ่มไม่ทำงาน <a href="https://github.com/kpearth/kp-race-engineer-releases/releases/latest/download/KP-Race-Engineer-Setup.exe" rel="nofollow">โหลดตรงจาก GitHub</a></div>
     <div class="badges">
       <span class="badge">ฟรี</span>
       <span class="badge">ไม่ต้องใช้สิทธิ์ Admin</span>
@@ -218,7 +221,7 @@
       <div class="num">1</div>
       <div class="card">
         <h3>กด "ดาวน์โหลดฟรี" แล้วเปิดไฟล์ที่ได้</h3>
-        <p>ไฟล์ชื่อ <b class="latin">KP-Race-Engineer-Setup.exe</b> (ประมาณ 41 MB) อยู่ในโฟลเดอร์ Downloads</p>
+        <p>ไฟล์ชื่อ <b class="latin">KP-Race-Engineer-Setup.exe</b> (ประมาณ 60 MB) อยู่ในโฟลเดอร์ Downloads</p>
         <p class="note">ถ้าเบราว์เซอร์ขึ้นว่าไฟล์นี้ "ไม่ค่อยมีคนดาวน์โหลด" ให้กด <b>⋯</b> แล้วเลือก <b>Keep / เก็บไว้</b>
           เพราะโปรแกรมใหม่ยังมีคนโหลดไม่มาก ไม่ใช่ไวรัส</p>
       </div>
@@ -299,7 +302,8 @@
 
 <footer>
   <div class="wrap">
-    KP Race Engineer · ใช้กับ iRacing บน Windows · ไม่ได้เกี่ยวข้องกับ iRacing.com Motorsport Simulations
+    KP Race Engineer · ใช้กับ iRacing บน Windows · ไม่ได้เกี่ยวข้องกับ iRacing.com Motorsport Simulations<br>
+    ปุ่มดาวน์โหลดนับจำนวนครั้ง โดยเก็บแค่ประเทศ ผู้ให้บริการเน็ต และชนิดเบราว์เซอร์ ไม่เก็บ IP ไม่ใช้คุกกี้ ลบเองหลัง 1 ปี
   </div>
 </footer>
 
@@ -311,11 +315,17 @@
       if (!r.ok) return;
       const rel = await r.json();
       const exe = (rel.assets || []).find(a => a.name === "KP-Race-Engineer-Setup.exe");
-      const ver = String(rel.tag_name || "").replace(/^v/, "");
+      const ver = String(rel.tag_name || "").replace(/^v/, "").replace(/[^0-9.]/g, "").slice(0, 20);   // OBS-28
       const mb = exe ? (exe.size / 1048576).toFixed(0) + " MB" : "";
       const d = rel.published_at ? new Date(rel.published_at).toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "numeric" }) : "";
-      const parts = ["สำหรับ Windows 10 / 11", ver && ("เวอร์ชัน <b>" + ver + "</b>"), mb, d && ("อัปเดต " + d)].filter(Boolean);
-      document.getElementById("meta").innerHTML = parts.join(" · ");
+      // OBS-28: build with textContent only (API data never parsed as HTML)
+      const meta = document.getElementById("meta");
+      const parts = ["สำหรับ Windows 10 / 11"];
+      if (ver) { const b = document.createElement("b"); b.textContent = ver; parts.push(["เวอร์ชัน ", b]); }
+      if (mb) parts.push(mb);
+      if (d) parts.push("อัปเดต " + d);
+      meta.textContent = "";
+      parts.forEach((p, i) => { if (i) meta.append(" · "); [].concat(p).forEach((x) => meta.append(x)); });
     } catch (e) { /* ไม่มีเน็ตหรือเกินโควตา API: แสดงข้อความเดิม */ }
   })();
 </script>
