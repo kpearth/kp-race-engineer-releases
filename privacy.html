@@ -20,7 +20,7 @@
 <body>
 <main>
 <h1>นโยบายความเป็นส่วนตัว KP Race Engineer</h1>
-<p class="muted">ปรับปรุงล่าสุด: 17 ธันวาคม 2026</p>
+<p class="muted">ปรับปรุงล่าสุด: 18 ธันวาคม 2026</p>
 
 <div class="box">
 <p>KP Race Engineer เป็นโปรแกรมฟรีบน Windows ที่อ่านข้อมูลจากเกม iRacing ในเครื่องของคุณ แล้วพูดบอกข้อมูลการแข่งเป็นภาษาไทย
@@ -35,11 +35,14 @@
 <h2>2. ตัวนับผู้ใช้งาน</h2>
 <p>ขณะเปิดโปรแกรม โปรแกรมส่งสัญญาณสั้นๆ ทุก 5 นาที ผ่าน HTTPS ไปยังเซิร์ฟเวอร์ของผู้พัฒนา (Cloudflare) เพื่อนับจำนวนผู้ใช้
 สัญญาณมีแค่ รหัสสุ่มประจำเครื่อง (สุ่มขึ้นมาเอง ไม่เชื่อมกับตัวตนของคุณ) เวอร์ชันโปรแกรม และสถานะ "เปิดโปรแกรม" หรือ "กำลังขับ"
-เซิร์ฟเวอร์บันทึกประเทศจากเครือข่าย แต่ไม่เก็บ IP address</p>
+เซิร์ฟเวอร์บันทึกประเทศจากเครือข่าย แต่ไม่เก็บ IP address
+ข้อมูลของแต่ละเครื่องถูกลบเองเมื่อไม่มีสัญญาณเข้ามา 30 วัน</p>
 
 <h2>3. ข้อมูลที่คุณเลือกส่งเอง</h2>
 <p>เมื่อคุณกด "ติดต่อผู้พัฒนา" (ขอชื่อ แจ้งปัญหา เสนอไอเดีย) หรือกด "ส่งไฟล์" เพื่อช่วยพัฒนาโปรแกรม
-ข้อความหรือไฟล์บันทึกการขับที่คุณเลือกจะถูกส่งผ่าน HTTPS ไปยังห้องสนทนาส่วนตัวของทีมผู้พัฒนา ใช้เพื่อแก้ปัญหาและพัฒนาโปรแกรมเท่านั้น
+ข้อความหรือไฟล์บันทึกการขับที่คุณเลือกจะถูกส่งผ่าน HTTPS ไปยังเซิร์ฟเวอร์ส่งต่อของผู้พัฒนา (Cloudflare) แล้วเข้าห้องสนทนาส่วนตัวของทีมผู้พัฒนาบน Discord
+ซึ่งเป็นบริการภายนอกที่เก็บข้อความและไฟล์ตามนโยบายของ Discord ใช้เพื่อแก้ปัญหาและพัฒนาโปรแกรมเท่านั้น
+เซิร์ฟเวอร์ส่งต่อใช้ IP address เพื่อกันการส่งซ้ำถี่ๆ ภายในเวลาราว 1 นาทีเท่านั้น และไม่บันทึก IP address เก็บไว้
 ไฟล์บันทึกการขับมีข้อมูลจากเกม เช่น เวลาต่อรอบ อันดับ และหมายเลขรถในห้องแข่ง</p>
 
 <h2>4. การดาวน์โหลด</h2>
@@ -57,8 +60,8 @@
 It asks for no name, e-mail or account and is not affiliated with iRacing.com Motorsport Simulations.
 Settings, chosen driver name and the last five drive recordings stay on your PC. Voice commands are transcribed on your PC; audio is never uploaded.
 While the app is open it sends a heartbeat every 5 minutes over HTTPS to the developer's server (Cloudflare) containing only a random install ID,
-the app version and whether you are driving, to count active users; the country is derived from the network and the IP address is not stored.
-Messages and drive recordings you choose to send with "Contact developer" or "Send file" go over HTTPS to the developer team's private chat and are used only to fix and improve the app.
+the app version and whether you are driving, to count active users; the country is derived from the network and the IP address is not stored. An install's record is deleted after 30 days without a heartbeat.
+Messages and drive recordings you choose to send with "Contact developer" or "Send file" go over HTTPS through the developer's relay server (Cloudflare) to the team's private channels on Discord, an outside service that stores them under its own policy; they are used only to fix and improve the app. The relay uses your IP address only to block repeated sends for about one minute and never records it.
 Optional voice and speech packs download from GitHub and NVIDIA libraries from PyPI when you ask for them.
 We never sell or share data, show no ads and do no cross-app tracking. Uninstall the app to remove local data; ask through "Contact developer" to delete anything you sent.</p>
 </main>
