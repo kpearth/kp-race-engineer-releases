@@ -242,6 +242,15 @@
   .join .go-arrow { margin-left: auto; color: var(--muted); font-size: 22px; transition: transform .15s, color .15s; }
   .join:hover .go-arrow { transform: translateX(3px); color: var(--strong); }
 
+  /* แบนเนอร์โปรโมท (ภาพเดียวกับหน้าปกเพจ Facebook) */
+  .banner { display: block; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 24px 60px rgba(0,0,0,.45); transition: transform .2s, border-color .2s; }
+  .banner img { width: 100%; height: auto; aspect-ratio: 2000 / 762; object-fit: cover; transition: transform .4s ease; }
+  .banner:hover { transform: translateY(-2px); border-color: #4a505a; }
+  .banner:hover img { transform: scale(1.02); }
+  #community .banner { margin: 18px 0 0; }
+  .closing .banner { max-width: 960px; margin: 0 auto 40px; }
+  @media (prefers-reduced-motion: reduce) { .banner, .banner img { transition: none; } .banner:hover, .banner:hover img { transform: none; } }
+
   /* แถบปิดท้าย ชวนติดตั้งอีกครั้ง */
   .closing { text-align: center; padding: 96px 0; background: radial-gradient(800px 380px at 50% 0%, rgba(15,108,189,.22), transparent 70%), var(--side); }
   .closing img.mark { width: 84px; height: 84px; border-radius: 20px; margin: 0 auto 18px; }
@@ -345,9 +354,12 @@
 
 <main id="main">
 
-<!-- จุดโปรโมท 4: ส่วนเลือกทางติดตั้ง Store vs .exe -->
+<!-- จุดโปรโมท 4: ส่วนเลือกทางติดตั้ง Store vs .exe (แบนเนอร์ Store อยู่บนสุดของส่วนนี้) -->
 <section id="get">
   <div class="wrap">
+    <a class="banner" href="https://apps.microsoft.com/detail/9P68GB0S7SFK?mode=direct" rel="noopener" style="margin-bottom:56px">
+      <img src="img/banner-store.jpg" srcset="img/banner-store-sm.jpg 900w, img/banner-store.jpg 1600w" sizes="(max-width: 1120px) 100vw, 1072px" alt="KP Race Engineer วิศวกรสนามแข่ง พูดไทย สำหรับ iRacing ติดตั้งได้จาก Microsoft Store" width="1600" height="610" loading="lazy">
+    </a>
     <div class="head">
       <div class="eyebrow">ติดตั้งได้ 2 ทาง</div>
       <h2>Microsoft Store หรือไฟล์ .exe<br>เลือกทางที่ถนัด</h2>
@@ -556,6 +568,9 @@
       <div class="card"><h3>4. อัปเดตเอง</h3><p>รุ่น Store อัปเดตผ่าน Store รุ่น .exe โปรแกรมบอกเมื่อมีเวอร์ชันใหม่</p></div>
     </div>
     <p style="margin:34px 0 0">เจอปัญหา อยากให้เรียกชื่อคุณ หรือมีคำแนะนำ? กด <b>"ติดต่อผู้พัฒนา"</b> ในโปรแกรม หรือมาคุยกันที่นี่</p>
+    <a class="banner" href="https://www.facebook.com/KPRaceEngineer" target="_blank" rel="noopener">
+      <img src="img/banner-community.jpg" srcset="img/banner-community-sm.jpg 900w, img/banner-community.jpg 1600w" sizes="(max-width: 1120px) 100vw, 1072px" alt="KP Race Engineer บน Microsoft Store, เพจ Facebook และ Discord" width="1600" height="610" loading="lazy">
+    </a>
     <div class="community">
       <a class="card join dc" href="https://discord.gg/VWh5GcUEbj" target="_blank" rel="noopener">
         <span class="logo"><img src="discord.png" alt=""></span>
@@ -574,7 +589,9 @@
 <!-- จุดโปรโมท 5: แถบปิดท้าย ชวนติดตั้งจาก Store อีกครั้ง -->
 <section class="closing">
   <div class="wrap">
-    <img class="mark" src="kp_logo.png" alt="">
+    <a class="banner" href="https://www.facebook.com/KPRaceEngineer" target="_blank" rel="noopener">
+      <img src="img/banner-cover.jpg" srcset="img/banner-cover-sm.jpg 900w, img/banner-cover.jpg 1600w" sizes="(max-width: 1008px) 100vw, 960px" alt="หน้าปกเพจ Facebook KP Race Engineer: วิศวกรสนามแข่ง พูดไทย สำหรับ iRacing" width="1600" height="609" loading="lazy">
+    </a>
     <h2>พร้อมให้วิศวกรพูดไทยกับคุณแล้ว</h2>
     <p class="lead" style="margin:12px auto 0">ฟรี ติดตั้งจาก Microsoft Store ได้เลยวันนี้</p>
     <div class="get">
