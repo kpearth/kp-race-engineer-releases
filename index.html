@@ -3,269 +3,527 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KP Race Engineer – วิศวกรแข่งรถพูดไทย สำหรับ iRacing</title>
-<meta name="description" content="ดาวน์โหลด KP Race Engineer วิศวกรและสปอตเตอร์พูดภาษาไทยทางวิทยุ สำหรับ iRacing ฟรี">
-<meta property="og:title" content="KP Race Engineer – วิศวกรแข่งรถพูดไทย สำหรับ iRacing">
-<meta property="og:description" content="สปอตเตอร์ซ้าย/ขวา ธง น้ำมัน ระยะห่าง อันดับ พิท พูดไทยด้วยเสียงคนจริง ดาวน์โหลดฟรี">
-<meta property="og:image" content="kp_logo.png">
+<title>KP Race Engineer – วิศวกรแข่งรถพูดไทย สำหรับ iRacing · มีบน Microsoft Store แล้ว</title>
+<meta name="description" content="วิศวกรและสปอตเตอร์พูดภาษาไทยทางวิทยุ สำหรับ iRacing ด้วยเสียงคนไทยจริง ฟรี ติดตั้งจาก Microsoft Store หรือดาวน์โหลด .exe">
+<meta name="theme-color" content="#111316">
+<link rel="canonical" href="https://kpearth.github.io/kp-race-engineer-releases/">
+<!-- แชร์ลง Facebook / Discord / LINE: ภาพต้องเป็น URL เต็ม ขนาด 1200x630 -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kpearth.github.io/kp-race-engineer-releases/">
+<meta property="og:title" content="KP Race Engineer มีบน Microsoft Store แล้ว">
+<meta property="og:description" content="วิศวกรแข่งรถพูดไทยสำหรับ iRacing สปอตเตอร์ ธง น้ำมัน ระยะห่าง อันดับ พิท ด้วยเสียงคนไทยจริง ฟรี">
+<meta property="og:image" content="https://kpearth.github.io/kp-race-engineer-releases/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="th_TH">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="kp_logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   /* สีเดียวกับธีมมืดของโปรแกรม (thai_engineer/ui/theme.py) */
   :root {
     --bg: #141619; --panel: #1b1e22; --panel2: #23272c; --border: #30343b;
     --text: #b8bcc3; --strong: #f2f4f7; --muted: #8d929a; --accent: #e9a04e;
     --start: #1f9e62; --start-hover: #26b472; --ok: #5cc28c; --control: #2ad4bd;
-    --ms-blue: #0f5aa8; --discord: #5865f2;
-    --side: #111316; --shade: #202328; --focus: #6aa6e8; --preview: #4f86c9;
-    --radius: 10px;
+    --ms-blue: #0f5aa8; --discord: #5865f2; --fb: #1877f2; --live: #e5484d;
+    --side: #111316; --focus: #6aa6e8;
+    --warn: #2ad4bd; --warn-bg: #10302c;
+    --radius: 12px; --wrap: 1120px;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
   body {
     margin: 0; background: var(--bg); color: var(--text);
     font-family: "Montserrat", "Prompt", "Leelawadee UI", "Segoe UI", "Tahoma", sans-serif;
-    font-size: 16px; font-weight: 400; line-height: 1.65;
+    font-size: 16px; line-height: 1.65;
   }
   a { color: var(--control); }
-  .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+  img { max-width: 100%; height: auto; display: block; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
   h1, h2, h3 { color: var(--strong); line-height: 1.3; margin: 0; font-weight: 600; }
   b, strong { font-weight: 600; }
   .latin { font-family: "Montserrat", "Prompt", sans-serif; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+  .skip { position: absolute; left: 12px; top: -60px; background: var(--strong); color: #111; padding: 8px 14px; border-radius: 8px; z-index: 50; }
+  .skip:focus { top: 12px; }
+
+  /* ---- แถบประกาศ + เมนูบน ---- */
+  .announce {
+    display: block; text-align: center; text-decoration: none; color: #fff; font-size: 14px; font-weight: 500;
+    background: linear-gradient(90deg, #0b4f96, #0f6cbd); padding: 9px 16px;
+  }
+  .announce span { text-decoration: underline; text-underline-offset: 3px; }
+  .announce:hover span { text-decoration-thickness: 2px; }
+  .nav { position: sticky; top: 0; z-index: 20; background: rgba(17,19,22,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+  .nav .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+  .nav .home { display: flex; align-items: center; gap: 10px; color: var(--strong); text-decoration: none; font-weight: 700; letter-spacing: .4px; }
+  .nav .home img { width: 34px; height: 34px; border-radius: 8px; }
+  .nav .links { display: flex; gap: 22px; margin-left: auto; }
+  .nav .links a { color: var(--text); text-decoration: none; font-size: 15px; padding: 10px 0; background: linear-gradient(var(--control), var(--control)) left bottom / 0 2px no-repeat; transition: background-size .2s, color .2s; }
+  .nav .links a:hover { color: var(--strong); background-size: 100% 2px; }
+  .nav .cta { background: var(--start); color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; padding: 9px 16px; border-radius: 9px; transition: background .15s, transform .15s; }
+  .nav .cta:hover { background: var(--start-hover); transform: translateY(-1px); }
 
   /* ---- hero ---- */
-  header.hero {
-    padding: 56px 0 44px; text-align: center;
-    background: var(--side);
-    border-bottom: 1px solid var(--border);
-  }
-  .logo { width: 112px; height: 112px; border-radius: 22px; }
-  .brand { font-size: 40px; font-weight: 700; letter-spacing: .5px; margin-top: 14px; }
-  .tag { font-size: 20px; color: var(--strong); margin: 6px 0 2px; font-weight: 500; }
-  .sub { color: var(--muted); margin: 0 auto; max-width: 560px; }
-  .dl {
-    display: inline-flex; align-items: center; gap: 12px; margin-top: 28px;
-    background: var(--start); color: #fff; text-decoration: none; font-size: 22px; font-weight: 600;
-    padding: 16px 48px; border-radius: var(--radius); box-shadow: 0 8px 24px rgba(31,158,98,.25);
-    transition: background .15s, transform .15s;
-  }
-  .dl:hover { background: var(--start-hover); transform: translateY(-1px); }
-  .dl svg { width: 26px; height: 26px; }
-  .meta { color: var(--muted); font-size: 14px; margin-top: 12px; }
+  .hero { padding: 64px 0 72px; background: radial-gradient(1100px 520px at 78% 18%, rgba(42,212,189,.10), transparent 60%), var(--side); border-bottom: 1px solid var(--border); }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; }
+  .new-pill { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: #cfe4ff; background: rgba(15,108,189,.18); border: 1px solid rgba(80,150,230,.45); padding: 5px 12px 5px 6px; border-radius: 999px; text-decoration: none; }
+  .new-pill b { background: #0f6cbd; color: #fff; font-size: 12px; padding: 2px 8px; border-radius: 999px; }
+  .hero h1 { font-size: 46px; font-weight: 700; margin-top: 18px; letter-spacing: -.2px; }
+  .hero h1 em { font-style: normal; color: var(--control); }
+  .hero .sub { font-size: 18px; color: var(--text); margin: 16px 0 0; max-width: 520px; }
+  .get { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 30px; }
+  .badge-link { display: inline-block; border-radius: 10px; transition: transform .15s, filter .15s; }
+  .badge-link img { height: 56px; width: auto; }
+  .badge-link:hover { transform: translateY(-2px); filter: brightness(1.12); }
+  .badge-link:active { transform: translateY(0); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 24px; border-radius: 10px; font-weight: 600; font-size: 17px; text-decoration: none; transition: background .15s, border-color .15s, transform .15s; }
+  .btn svg { width: 22px; height: 22px; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0); }
+  .btn.ghost { color: var(--strong); border: 1px solid #4a505a; background: rgba(255,255,255,.03); }
+  .btn.ghost:hover { border-color: var(--control); }
+  .btn.green { color: #fff; background: var(--start); }
+  .btn.green:hover { background: var(--start-hover); }
+  .meta { color: var(--muted); font-size: 14px; margin-top: 14px; }
   .meta b { color: var(--text); font-weight: 500; }
-  .alt { color: var(--muted); font-size: 12px; margin-top: 6px; }
-  .alt a { color: var(--muted); }
-  .badges { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
-  .badge { font-size: 13px; padding: 4px 12px; border-radius: 8px; background: var(--panel); border: 1px solid var(--border); }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 22px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--text); }
+  .facts li { display: flex; align-items: center; gap: 7px; }
+  .facts li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+
+  /* ภาพหน้าจอโปรแกรมจริง + กล่องวิทยุที่พูดวนให้ดู */
+  .shot { position: relative; }
+  .frame { border-radius: 12px; overflow: hidden; border: 1px solid #343a42; background: #0f1113; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.02); }
+  .frame .bar { display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px; background: #1a1d21; border-bottom: 1px solid #2a2e34; font-size: 12px; color: var(--muted); }
+  .frame .bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a3f47; }
+  .frame .bar span { margin-left: 6px; }
+  .radio {
+    position: absolute; left: -28px; bottom: -26px; width: min(340px, 78%);
+    background: rgba(20,24,28,.96); border: 1px solid rgba(42,212,189,.55); border-radius: 14px; padding: 12px 16px 14px;
+    box-shadow: 0 18px 40px rgba(0,0,0,.5);
+  }
+  .radio .top { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); letter-spacing: .3px; }
+  .radio .live { display: inline-flex; align-items: center; gap: 5px; color: #ffb3b5; font-weight: 600; }
+  .radio .live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--live); animation: blink 1.4s infinite; }
+  .radio .wave { display: flex; gap: 3px; align-items: center; height: 16px; margin-left: auto; }
+  .radio .wave i { width: 3px; height: 30%; background: var(--control); border-radius: 2px; animation: wave 1s ease-in-out infinite; }
+  .radio .wave i:nth-child(2) { animation-delay: .15s } .radio .wave i:nth-child(3) { animation-delay: .3s }
+  .radio .wave i:nth-child(4) { animation-delay: .45s } .radio .wave i:nth-child(5) { animation-delay: .6s }
+  .radio .say { font-family: "Prompt", sans-serif; font-size: 22px; font-weight: 600; color: var(--strong); margin-top: 6px; min-height: 36px; transition: opacity .25s, transform .25s; }
+  .radio .say.out { opacity: 0; transform: translateY(6px); }
+  @keyframes wave { 50% { height: 100%; } }
+  @keyframes blink { 50% { opacity: .3; } }
+
+  /* hero เข้าครั้งเดียวตอนโหลด */
+  [data-enter] > * { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+  [data-enter] > *:nth-child(2) { animation-delay: .12s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
 
   /* ---- sections ---- */
-  section { padding: 48px 0 8px; }
-  section h2 { font-size: 26px; margin-bottom: 6px; }
-  section > .wrap > p.lead { color: var(--muted); margin: 0 0 22px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
-  .card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; }
-  .card h3 { font-size: 16px; margin-bottom: 4px; color: var(--control); }
-  .card p { margin: 0; color: var(--text); font-size: 15px; }
-  .say { color: var(--accent); font-weight: 500; }
-
-  /* ---- steps ---- */
-  .step { display: grid; grid-template-columns: 52px 1fr; gap: 16px; margin-bottom: 18px; }
-  .num {
-    width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center;
-    background: var(--start); color: #fff; font-size: 22px; font-weight: 600; font-family: "Montserrat", sans-serif;
-  }
-  .step .card h3 { font-size: 19px; margin-bottom: 6px; color: var(--strong); }
-  .step .card p + p { margin-top: 8px; }
+  main > section { padding: 88px 0; border-bottom: 1px solid var(--border); }
+  main > section.alt { background: var(--side); }
+  .eyebrow { font-size: 14px; font-weight: 600; color: var(--control); letter-spacing: .3px; margin-bottom: 8px; }
+  section h2 { font-size: 34px; font-weight: 700; }
+  .lead { color: var(--text); font-size: 17px; margin: 10px 0 0; max-width: 640px; }
+  .head { margin-bottom: 36px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px; }
+  .card h3 { font-size: 18px; margin-bottom: 6px; }
+  .card p { margin: 0; font-size: 15.5px; }
+  .say-q { color: var(--accent); font-weight: 500; }
   .note { color: var(--muted); font-size: 14px; }
+
+  /* เลือกทางติดตั้ง */
+  .paths { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; }
+  .path { display: flex; flex-direction: column; }
+  .path.store { border: 2px solid #2f7fd0; background: linear-gradient(180deg, rgba(15,108,189,.16), var(--panel) 55%); }
+  .path .tagline { display: inline-block; align-self: flex-start; font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 6px; margin-bottom: 12px; }
+  .path.store .tagline { background: #0f6cbd; color: #fff; }
+  .path.exe .tagline { background: var(--panel2); color: var(--text); border: 1px solid var(--border); }
+  .path h3 { font-size: 24px; }
+  .path ul { list-style: none; padding: 0; margin: 16px 0 22px; display: grid; gap: 10px; }
+  .path li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; font-size: 15.5px; }
+  .path li svg { width: 20px; height: 20px; margin-top: 3px; }
+  .path .go { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .once { margin-top: 18px; display: flex; gap: 12px; align-items: flex-start; padding: 14px 18px; border-radius: var(--radius); background: rgba(233,160,78,.08); border: 1px solid rgba(233,160,78,.35); color: var(--strong); font-size: 15px; }
+  .once .ico { font-size: 20px; line-height: 1.3; }
+  .once p { margin: 0; }
+  .once span { color: var(--text); }
+
+  /* ความสามารถ: ภาพ + รายการ */
+  .split { display: grid; grid-template-columns: 1fr 1.25fr; gap: 56px; align-items: center; }
+  .split.flip { grid-template-columns: 1.25fr 1fr; }
+  .split.flip .text { order: 2; }
+  .list { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 14px; }
+  .list li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; }
+  .list .ic { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: rgba(42,212,189,.1); color: var(--control); }
+  .list .ic svg { width: 20px; height: 20px; }
+  .list b { color: var(--strong); display: block; font-size: 16.5px; }
+  .list span { font-size: 15px; }
+  .zoom { overflow: hidden; border-radius: 12px; }
+  .zoom img { transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  .zoom:hover img { transform: scale(1.025); }
+
+  /* ---- ขั้นตอนติดตั้ง (แท็บ) ---- */
+  .tabs { display: inline-flex; gap: 6px; padding: 5px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 26px; }
+  .tabs button { font: inherit; font-size: 15.5px; font-weight: 600; color: var(--text); background: none; border: 0; border-radius: 9px; padding: 10px 20px; min-height: 44px; cursor: pointer; transition: background .15s, color .15s; }
+  .tabs button:hover { color: var(--strong); }
+  .tabs button[aria-selected="true"] { background: var(--panel2); color: var(--strong); box-shadow: inset 0 0 0 1px #3d434c; }
+  .js [role="tabpanel"][hidden] { display: none; }
+  .no-js-label { display: none; }
+  html:not(.js) .tabs { display: none; }
+  html:not(.js) .no-js-label { display: block; font-size: 20px; color: var(--strong); margin: 10px 0 14px; }
+  .step { display: grid; grid-template-columns: 52px 1fr; gap: 16px; margin-bottom: 16px; }
+  .num { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--start); color: #fff; font-size: 22px; font-weight: 600; font-family: "Montserrat", sans-serif; }
+  .step .card h3 { font-size: 19px; }
+  .step .card p + p { margin-top: 8px; }
   .pics { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 14px; align-items: flex-start; }
   .arrow { align-self: center; color: var(--muted); font-size: 28px; }
 
-  /* ---- ภาพจำลองหน้าจอ SmartScreen (วาดด้วย CSS ไม่ใช่ภาพจริง) ---- */
-  .ss {
-    width: 290px; background: var(--ms-blue); color: #fff; padding: 18px 18px 14px; border-radius: 4px;
-    font-family: "Segoe UI", "Prompt", sans-serif; font-size: 12.5px; line-height: 1.45; position: relative;
-  }
+  /* ภาพจำลองหน้า Microsoft Store (วาดด้วย CSS ไม่ใช่ภาพจริง) */
+  .msx { width: 100%; max-width: 460px; background: #202020; border: 1px solid #3a3a3a; border-radius: 8px; padding: 16px; font-family: "Segoe UI", "Prompt", sans-serif; color: #fff; display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; }
+  .msx img { width: 64px; height: 64px; border-radius: 12px; }
+  .msx .n { font-size: 17px; font-weight: 600; }
+  .msx .p { font-size: 12px; color: #c8c8c8; }
+  .msx .b { display: inline-block; margin-top: 8px; background: #4cc2ff; color: #000; font-size: 13px; font-weight: 600; padding: 5px 22px; border-radius: 5px; }
+  /* ภาพจำลองหน้าจอ SmartScreen */
+  .ss { width: 290px; background: var(--ms-blue); color: #fff; padding: 18px 18px 14px; border-radius: 4px; font-family: "Segoe UI", "Prompt", sans-serif; font-size: 12.5px; line-height: 1.45; }
   .ss .t { font-size: 19px; font-weight: 300; margin-bottom: 8px; }
   .ss .muted { opacity: .85; }
   .ss .link { text-decoration: underline; display: inline-block; margin-top: 8px; }
   .ss .row { display: flex; justify-content: flex-end; gap: 6px; margin-top: 16px; }
-  .ss .btn { border: 1px solid #fff; padding: 4px 14px; font-size: 12px; }
-  .ss .btn.dim { background: rgba(255,255,255,.12); }
+  .ss .btnx { border: 1px solid #fff; padding: 4px 14px; font-size: 12px; }
+  .ss .btnx.dim { background: rgba(255,255,255,.12); }
   .hl { outline: 3px solid #ffd23f; outline-offset: 3px; border-radius: 2px; animation: pulse 1.6s infinite; }
   @keyframes pulse { 50% { outline-color: rgba(255,210,63,.35); } }
   .tip { display: block; font-size: 12px; color: #ffd23f; font-weight: 500; margin-top: 4px; font-family: "Prompt", sans-serif; }
 
-  /* ---- ภาพจำลองหน้า Settings → Audio → AI Spotter ของ iRacing (ตามภาพจริงจาก Joonchun 2026-11-16) ---- */
-  .ir {
-    width: 100%; max-width: 560px; background: #16181c; border: 1px solid #2c3038; border-radius: 8px; overflow: hidden;
-    font-family: "Montserrat", "Prompt", sans-serif; font-size: 12.5px; color: #d7dae0;
-  }
+  /* ภาพจำลองหน้า Settings → Audio → AI Spotter ของ iRacing */
+  .ir { width: 100%; max-width: 560px; background: #16181c; border: 1px solid #2c3038; border-radius: 8px; overflow: hidden; font-family: "Montserrat", "Prompt", sans-serif; font-size: 12.5px; color: #d7dae0; }
   .ir .top { padding: 10px 14px 0; font-weight: 700; color: #f5c518; letter-spacing: .5px; }
-  .ir .tabs { display: flex; gap: 16px; padding: 8px 14px 0; font-size: 12px; color: #c9ccd3; border-bottom: 1px solid #2c3038; flex-wrap: wrap; }
-  .ir .tabs span { padding-bottom: 7px; }
-  .ir .tabs b { color: #fff; padding-bottom: 6px; border-bottom: 2px solid #2f6fe0; }
+  .ir .tabsx { display: flex; gap: 16px; padding: 8px 14px 0; font-size: 12px; color: #c9ccd3; border-bottom: 1px solid #2c3038; flex-wrap: wrap; }
+  .ir .tabsx span { padding-bottom: 7px; }
+  .ir .tabsx b { color: #fff; padding-bottom: 6px; border-bottom: 2px solid #2f6fe0; }
   .ir .body { display: grid; grid-template-columns: 130px 1fr; }
   .ir .menu { border-right: 1px solid #2c3038; padding: 10px 12px; font-size: 11.5px; color: #9aa0aa; line-height: 2; }
   .ir .menu .on { color: #fff; font-weight: 600; }
   .ir .pane { padding: 10px 14px 14px; }
   .ir .pane .h { color: #f5c518; font-weight: 700; font-size: 17px; margin-bottom: 6px; }
   .ir .opt { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 8px; border-bottom: 1px solid #23262c; }
-  .ir .sw { display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; }
+  .ir .sw { display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; position: relative; }
   .ir .sw i { width: 26px; height: 14px; border-radius: 8px; background: #3b3f47; position: relative; display: inline-block; }
   .ir .sw i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 10px; height: 10px; border-radius: 50%; background: #fff; }
   .ir .sw.on i { background: #2f6fe0; }
   .ir .sw.on i::after { left: 14px; }
-  .ir .sw { position: relative; }
   .ir .cursor { position: absolute; left: 12px; top: 8px; width: 14px; height: 20px; filter: drop-shadow(0 1px 1px rgba(0,0,0,.6)); }
   .ir .dim { opacity: .55; }
-
-  /* ---- เน้นเรื่องปิด spotter ของเกม (Joonchun 2026-11-16: ผู้ใช้มักลืม) ---- */
-  :root { --warn: #2ad4bd; --warn-bg: #10302c; }
-  .warnbox {
-    display: flex; gap: 14px; align-items: flex-start; text-align: left; max-width: 620px; margin: 24px auto 0;
-    background: var(--warn-bg); border: 2px solid var(--warn); border-radius: 16px; padding: 14px 18px; color: var(--strong);
-  }
-  .warnbox .ico { font-size: 28px; line-height: 1; }
-  .warnbox b { color: var(--warn); }
-  .warnbox a { color: var(--warn); font-weight: 500; }
-  .warnbox p { margin: 2px 0 0; color: var(--text); font-size: 15px; }
   .step.important .num { background: var(--warn); color: #0d1f1c; }
   .step.important > .card { border: 2px solid var(--warn); background: linear-gradient(180deg, var(--warn-bg), var(--panel) 60%); }
-  .must { display: inline-block; background: var(--warn); color: #0d1f1c; font-size: 13px; font-weight: 600;
-          padding: 2px 10px; border-radius: 6px; margin-bottom: 8px; }
+  .must { display: inline-block; background: var(--warn); color: #0d1f1c; font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 6px; margin-bottom: 8px; }
   .why { margin-top: 10px; padding: 10px 14px; border-radius: 8px; background: rgba(42,212,189,.08); color: var(--strong); }
+  .both { font-size: 15px; color: var(--muted); margin: 26px 0 14px; display: flex; align-items: center; gap: 12px; }
+  .both::after { content: ""; flex: 1; height: 1px; background: var(--border); }
 
-  /* ---- ชุมชน iRacing Community Thailand (กลุ่มที่เปิดตัว) ---- */
-  .community {
-    display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 8px 18px 8px 10px;
-    border-radius: var(--radius); background: var(--panel); border: 1px solid var(--border); color: var(--text);
-    text-decoration: none; font-size: 14px; transition: border-color .15s;
-  }
-  .community:hover { border-color: #1877f2; }
-  .community .fb { width: 28px; height: 28px; border-radius: 50%; background: #1877f2; display: grid; place-items: center; }
-  .community .fb svg { width: 16px; height: 16px; }
-  .community b { color: var(--strong); }
+  /* ---- เริ่มใช้ + ชุมชน ---- */
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .grid4 .card h3 { font-size: 17px; }
+  .community { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+  .join { display: flex; align-items: center; gap: 16px; text-decoration: none; color: var(--text); transition: transform .15s, border-color .15s; }
+  .join:hover { transform: translateY(-2px); }
+  .join.dc:hover { border-color: var(--discord); }
+  .join.fbk:hover { border-color: var(--fb); }
+  .join .logo { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; flex: none; }
+  .join.dc .logo { background: var(--discord); }
+  .join.fbk .logo { background: var(--fb); }
+  .join .logo img, .join .logo svg { width: 28px; height: 28px; }
+  .join b { color: var(--strong); display: block; font-size: 17px; }
+  .join .go-arrow { margin-left: auto; color: var(--muted); font-size: 22px; transition: transform .15s, color .15s; }
+  .join:hover .go-arrow { transform: translateX(3px); color: var(--strong); }
 
-  /* ---- after install / footer ---- */
-  .discord {
-    display: inline-flex; align-items: center; gap: 10px; background: var(--discord); color: #fff; text-decoration: none;
-    padding: 12px 24px; border-radius: var(--radius); font-weight: 500; margin-top: 10px;
-  }
-  .discord img { width: 22px; height: 22px; }
-  footer { margin-top: 56px; padding: 26px 0 40px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; text-align: center; }
+  /* แถบปิดท้าย ชวนติดตั้งอีกครั้ง */
+  .closing { text-align: center; padding: 96px 0; background: radial-gradient(800px 380px at 50% 0%, rgba(15,108,189,.22), transparent 70%), var(--side); }
+  .closing img.mark { width: 84px; height: 84px; border-radius: 20px; margin: 0 auto 18px; }
+  .closing h2 { font-size: 38px; }
+  .closing .get { justify-content: center; }
+
+  footer { padding: 30px 0 44px; color: var(--muted); font-size: 13px; text-align: center; }
   footer a { color: var(--muted); }
 
-  @media (max-width: 560px) {
-    .brand { font-size: 32px; }
-    .dl { font-size: 19px; padding: 16px 30px; }
+  @media (max-width: 960px) {
+    .hero .wrap, .split, .split.flip { grid-template-columns: 1fr; gap: 40px; }
+    .split.flip .text { order: 0; }
+    .hero h1 { font-size: 38px; }
+    .grid4 { grid-template-columns: 1fr 1fr; }
+    .radio { left: 12px; }
+    .nav .links { display: none; }
+    .nav .cta { margin-left: auto; }
+  }
+  @media (max-width: 680px) {
+    main > section { padding: 64px 0; }
+    h2 br { display: none; }
+    section h2 { font-size: 28px; }
+    .hero { padding: 40px 0 64px; }
+    .hero h1 { font-size: 31px; }
+    .paths, .community, .grid4 { grid-template-columns: 1fr; }
+    .get { flex-direction: column; align-items: stretch; }
+    .badge-link { align-self: center; }
+    .btn { width: 100%; }
     .step { grid-template-columns: 40px 1fr; gap: 10px; }
     .num { width: 40px; height: 40px; font-size: 18px; }
     .ss, .ir { width: 100%; }
     .arrow { transform: rotate(90deg); margin: 0 auto; }
+    .tabs { display: flex; }
+    .tabs button { flex: 1; padding: 10px 8px; }
+    .radio { position: relative; left: 0; bottom: 0; width: 100%; margin-top: 12px; }
+    .closing h2 { font-size: 30px; }
+    .announce { font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
   }
 </style>
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
+<a class="skip" href="#main">ข้ามไปเนื้อหา</a>
 
-<header class="hero">
+<!-- จุดโปรโมท 1: แถบประกาศบนสุด -->
+<a class="announce" href="#get">🎉 ใหม่ · KP Race Engineer มีบน Microsoft Store แล้ว ติดตั้งคลิกเดียว อัปเดตเอง <span>ดูวิธีติดตั้ง</span></a>
+
+<nav class="nav" aria-label="เมนูหลัก">
   <div class="wrap">
-    <img class="logo" src="kp_logo.png" alt="KP Race Engineer">
-    <h1 class="brand latin">KP Race Engineer</h1>
-    <p class="tag">วิศวกรแข่งรถพูดไทย สำหรับ iRacing</p>
-    <p class="sub">สปอตเตอร์บอกรถซ้าย/ขวา ธง น้ำมัน ระยะห่าง อันดับ และพิท ทางวิทยุเป็นภาษาไทย ด้วยเสียงคนจริง</p>
-
-    <a class="dl" id="download"
-       href="https://kp-download.kp-race-engineer.workers.dev/setup" rel="nofollow">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/>
-      </svg>
-      ดาวน์โหลดฟรี
-    </a>
-    <div class="meta" id="meta">สำหรับ Windows 10 / 11 · เวอร์ชันล่าสุด</div>
-    <div class="alt">ถ้าปุ่มไม่ทำงาน <a href="https://github.com/kpearth/kp-race-engineer-releases/releases/latest/download/KP-Race-Engineer-Setup.exe" rel="nofollow">โหลดตรงจาก GitHub</a></div>
-    <div class="badges">
-      <span class="badge">ฟรี</span>
-      <span class="badge">ไม่ต้องใช้สิทธิ์ Admin</span>
-      <span class="badge">อัปเดตในโปรแกรมได้เอง</span>
+    <a class="home" href="#top"><img src="kp_logo.png" alt=""><span class="latin">KP Race Engineer</span></a>
+    <div class="links">
+      <a href="#features">ความสามารถ</a>
+      <a href="#voice">สั่งงานด้วยเสียง</a>
+      <a href="#install">วิธีติดตั้ง</a>
+      <a href="#community">ชุมชน</a>
     </div>
-    <a class="community" href="https://www.facebook.com/share/g/19uLmsMEWW/" target="_blank" rel="noopener">
-      <span class="fb"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V9c0-.6.4-1 1-1z"/></svg></span>
-      <span><b>iRacing Community Thailand</b></span>
-    </a>
+    <a class="cta store-link" href="https://apps.microsoft.com/detail/9P68GB0S7SFK?mode=direct" rel="noopener">ติดตั้งฟรี</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap" data-enter>
+    <div>
+      <!-- จุดโปรโมท 2: ป้าย "ใหม่" บน hero -->
+      <a class="new-pill" href="#get"><b>ใหม่</b>มีบน Microsoft Store แล้ว</a>
+      <h1>วิศวกรแข่งรถ<em>พูดไทย</em><br>สำหรับ iRacing</h1>
+      <p class="sub">สปอตเตอร์บอกรถซ้าย/ขวา ธง น้ำมัน ระยะห่าง อันดับ และพิท ทางวิทยุเป็นภาษาไทย ด้วยเสียงคนไทยจริง ทุกคำมาจากข้อมูลในเกม ไม่เดา</p>
+      <!-- จุดโปรโมท 3: ปุ่มหลักเป็น Microsoft Store -->
+      <div class="get">
+        <a class="badge-link store-link" href="https://apps.microsoft.com/detail/9P68GB0S7SFK?mode=direct" rel="noopener">
+          <img src="img/ms-store-badge.svg" alt="ติดตั้งจาก Microsoft Store" width="168" height="56">
+        </a>
+        <a class="btn ghost" href="https://kp-download.kp-race-engineer.workers.dev/setup" rel="nofollow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
+          ดาวน์โหลด .exe
+        </a>
+      </div>
+      <div class="meta" id="meta">ฟรี · Windows 10 / 11 · เวอร์ชันล่าสุด</div>
+      <ul class="facts">
+        <li>ฟรี ไม่มีโฆษณา</li>
+        <li>ไม่ต้องใช้สิทธิ์ Admin</li>
+        <li>เสียงคนไทยจริง</li>
+      </ul>
+    </div>
+    <div class="shot">
+      <div class="frame">
+        <div class="bar"><i></i><i></i><i></i><span class="latin">KP Race Engineer</span></div>
+        <img src="img/app-home.jpg" alt="หน้าแรกของโปรแกรม KP Race Engineer ขณะเชื่อมต่อ iRacing ที่สนาม Monza พร้อมรายการคำที่วิศวกรพูด" width="1200" height="769" fetchpriority="high">
+      </div>
+      <div class="radio" aria-hidden="true">
+        <div class="top"><span class="live">ON AIR</span><span>วิศวกรกำลังพูด</span><span class="wave"><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="say" id="say">รถซ้าย</div>
+      </div>
+    </div>
   </div>
 </header>
 
-<section>
+<main id="main">
+
+<!-- จุดโปรโมท 4: ส่วนเลือกทางติดตั้ง Store vs .exe -->
+<section id="get">
   <div class="wrap">
-    <h2>วิศวกรจะบอกอะไรบ้าง</h2>
-    <p class="lead">ทุกอย่างมาจากข้อมูลในเกมจริง ไม่เดา พูดสั้นๆ ตรงจังหวะ</p>
-    <div class="grid">
-      <div class="card"><h3>สปอตเตอร์</h3><p><span class="say">"รถซ้าย" "ขวาเคลียร์"</span> ตอนมีรถมาข้างๆ ทุกครั้ง</p></div>
-      <div class="card"><h3>ธงและสถานการณ์</h3><p>ธงเหลือง ธงฟ้า ธงดำ พร้อมบอกว่าโดนโทษอะไร</p></div>
-      <div class="card"><h3>ระยะห่างและอันดับ</h3><p>คันหน้า/คันหลังห่างกี่วินาที และอันดับปัจจุบัน</p></div>
-      <div class="card"><h3>น้ำมันและพิท</h3><p>เตือนน้ำมันใกล้หมด นับถอยหลังเข้าช่องพิท และบอกเมื่อออกตัวได้</p></div>
-      <div class="card"><h3>เวลาและรอบ</h3><p>เวลาที่เหลือตรงกับนาฬิกาในเกม รอบสุดท้าย และเวลาดีที่สุดของคุณ</p></div>
-      <div class="card"><h3>เรียกชื่อคุณ</h3><p>เลือกชื่อของคุณในโปรแกรม ไม่มีชื่อ? ขอให้อัดเพิ่มได้จากในโปรแกรม</p></div>
+    <div class="head">
+      <div class="eyebrow">ติดตั้งได้ 2 ทาง</div>
+      <h2>Microsoft Store หรือไฟล์ .exe<br>เลือกทางที่ถนัด</h2>
+      <p class="lead">โปรแกรมเหมือนกันทุกอย่าง ต่างกันแค่วิธีติดตั้งและวิธีอัปเดต ผู้ใช้ใหม่แนะนำ Microsoft Store</p>
+    </div>
+    <div class="paths">
+      <div class="card path store">
+        <span class="tagline">แนะนำสำหรับผู้ใช้ใหม่</span>
+        <h3>Microsoft Store</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#5cc28c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>กด <b>รับ / Get</b> ครั้งเดียว ติดตั้งเสร็จ</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#5cc28c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>ไม่มีหน้าจอสีฟ้า</b> "Windows protected your PC"</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#5cc28c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Microsoft ตรวจโปรแกรมทุกเวอร์ชันก่อนขึ้น Store</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#5cc28c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>อัปเดตเองผ่าน Store ไม่ต้องทำอะไร</span></li>
+        </ul>
+        <div class="go">
+          <a class="badge-link store-link" href="https://apps.microsoft.com/detail/9P68GB0S7SFK?mode=direct" rel="noopener">
+            <img src="img/ms-store-badge.svg" alt="ติดตั้งจาก Microsoft Store" width="168" height="56">
+          </a>
+        </div>
+      </div>
+      <div class="card path exe">
+        <span class="tagline">สำหรับคนที่อยากได้เวอร์ชันใหม่ก่อน</span>
+        <h3>ไฟล์ติดตั้ง .exe</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#5cc28c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>ได้เวอร์ชันใหม่ <b>ก่อน Store 3–4 วัน</b></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#5cc28c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>อัปเดตในโปรแกรม กด "อัปเดตเลย" ครั้งเดียว</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#5cc28c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>ทุกไฟล์เซ็นลายเซ็นดิจิทัล โปรแกรมตรวจก่อนติดตั้งอัปเดต</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#8d929a" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v5"/><path d="M12 16.2v.3"/></svg><span>ครั้งแรกต้องกด <b>More info → Run anyway</b> ที่หน้าจอสีฟ้า</span></li>
+        </ul>
+        <div class="go">
+          <a class="btn green" href="https://kp-download.kp-race-engineer.workers.dev/setup" rel="nofollow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
+            ดาวน์โหลด .exe
+          </a>
+          <a class="note" href="https://github.com/kpearth/kp-race-engineer-releases/releases/latest/download/KP-Race-Engineer-Setup.exe" rel="nofollow">ปุ่มไม่ทำงาน? โหลดตรงจาก GitHub</a>
+        </div>
+      </div>
+    </div>
+    <div class="once">
+      <span class="ico" aria-hidden="true">☝️</span>
+      <p>เลือกทางเดียวพอ ไม่ต้องลงทั้งสองแบบ <span>ใช้ .exe อยู่แล้วใช้ต่อได้เลย ไม่ต้องย้าย ถ้าอยากย้ายมา Store ให้ถอนรุ่น .exe ก่อน (Settings → Apps) การตั้งค่าและชื่อที่เลือกไว้ยังอยู่</span></p>
     </div>
   </div>
 </section>
 
-<section id="install">
-  <div class="wrap">
-    <h2>ติดตั้งง่ายๆ 3 ขั้นตอน</h2>
-    <p class="lead">ใช้เวลาไม่ถึง 2 นาที</p>
+<section id="features" class="alt">
+  <div class="wrap split">
+    <div class="text">
+      <div class="eyebrow">วิศวกรจะบอกอะไรบ้าง</div>
+      <h2>ข้อมูลในเกมจริง<br>พูดสั้น ตรงจังหวะ</h2>
+      <ul class="list">
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6"/><path d="M15 6l6 6-6 6"/></svg></span><div><b>สปอตเตอร์</b><span><span class="say-q">"รถซ้าย" "ขวาเคลียร์"</span> ทุกครั้งที่มีรถมาข้างๆ</span></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg></span><div><b>ธงและสถานการณ์</b><span>ธงเหลือง ธงฟ้า ธงดำ เศษวัสดุบนแทร็ก และบอกให้เข้าพิทรับโทษ</span></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h4V9H4z"/><path d="M10 18h4V5h-4z"/><path d="M16 18h4v-6h-4z"/></svg></span><div><b>ระยะห่างและอันดับ</b><span>คันหน้า/คันหลังห่างกี่วินาที อันดับตอนนี้ และ SoF ของห้อง</span></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 012-2h6a2 2 0 012 2v16"/><path d="M3 21h12"/><path d="M14 9h2a2 2 0 012 2v5a1.5 1.5 0 003 0V8l-3-3"/></svg></span><div><b>น้ำมันและพิท</b><span>น้ำมันเหลือกี่รอบ นับถอยหลังเข้าช่องพิท และความเสียหายของรถ</span></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9 2h6"/></svg></span><div><b>เวลาและรอบ</b><span>เวลาที่เหลือตรงกับนาฬิกาในเกม รอบสุดท้าย และเวลาดีที่สุดใหม่</span></div></li>
+      </ul>
+    </div>
+    <div class="frame zoom">
+      <div class="bar"><i></i><i></i><i></i><span>เสียงวิศวกร</span></div>
+      <img src="img/app-voices.jpg" alt="หน้าเสียงวิศวกร: เลือกชื่อนักขับ เลือกชุดเสียง และติ๊กเรื่องที่ให้วิศวกรบอก" width="1200" height="1106" loading="lazy">
+    </div>
+  </div>
+</section>
 
-    <div class="step">
-      <div class="num">1</div>
-      <div class="card">
-        <h3>กด "ดาวน์โหลดฟรี" แล้วเปิดไฟล์ที่ได้</h3>
-        <p>ไฟล์ชื่อ <b class="latin">KP-Race-Engineer-Setup.exe</b> (ประมาณ 60 MB) อยู่ในโฟลเดอร์ Downloads</p>
-        <p class="note">ถ้าเบราว์เซอร์ขึ้นว่าไฟล์นี้ "ไม่ค่อยมีคนดาวน์โหลด" ให้กด <b>⋯</b> แล้วเลือก <b>Keep / เก็บไว้</b>
-          เพราะโปรแกรมใหม่ยังมีคนโหลดไม่มาก ไม่ใช่ไวรัส</p>
-      </div>
+<section id="voice">
+  <div class="wrap split flip">
+    <div class="text">
+      <div class="eyebrow">สั่งงานด้วยเสียง</div>
+      <h2>กดปุ่มบนพวงมาลัย<br>แล้วพูดได้เลย</h2>
+      <p class="lead">ไม่ต้องละมือจากพวงมาลัย ฟังเสียงในเครื่องของคุณ ไม่ส่งเสียงขึ้นเน็ต</p>
+      <ul class="list">
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></span><div><b>ถามวิศวกร</b><span><span class="say-q">"น้ำมันเหลือเท่าไหร่"</span> <span class="say-q">"คันหลังห่างเท่าไหร่"</span></span></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><path d="M12 3.5V9M12 15v5.5M3.5 12H9M15 12h5.5"/></svg></span><div><b>สั่งพิท</b><span><span class="say-q">"เปลี่ยนยางทั้งหมด"</span> <span class="say-q">"เติมน้ำมันสี่สิบลิตร"</span></span></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><div><b>ส่ง Quick chat</b><span><span class="say-q">"ส่งแซงซ้าย"</span> <span class="say-q">"ส่งขอบคุณ"</span> ข้อความที่ตั้งไว้ในเกมถึงทุกคนในสนาม</span></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg></span><div><b>เรียกชื่อคุณ</b><span>เลือกจากชื่อที่อัดไว้กว่า 100 ชื่อ ไม่มีชื่อ? ขอให้อัดเพิ่มได้จากในโปรแกรม</span></div></li>
+      </ul>
+    </div>
+    <div class="frame zoom">
+      <div class="bar"><i></i><i></i><i></i><span>สั่งงานด้วยเสียง</span></div>
+      <img src="img/app-voice-commands.jpg" alt="หน้าสั่งงานด้วยเสียง: คุยกับวิศวกร สั่งพิทด้วยเสียง และพูด Quick chat ตั้งปุ่มกดพูดบนพวงมาลัย" width="1200" height="1013" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="install" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">วิธีติดตั้ง</div>
+      <h2>ติดตั้งไม่ถึง 2 นาที</h2>
     </div>
 
-    <div class="step">
-      <div class="num">2</div>
-      <div class="card">
-        <h3>ถ้าขึ้นหน้าจอสีฟ้า "Windows protected your PC"</h3>
-        <p>กด <b>More info</b> แล้วกด <b>Run anyway</b> จากนั้นกดติดตั้งตามปกติ</p>
-        <p class="note">Windows เตือนทุกโปรแกรมที่ยังไม่ได้ซื้อใบรับรองจาก Microsoft ตัวติดตั้งและทุกอัปเดตของเราเซ็นลายเซ็นดิจิทัลไว้
-          โปรแกรมจะตรวจลายเซ็นก่อนติดตั้งอัปเดตทุกครั้ง</p>
-        <div class="pics">
-          <div class="ss" aria-label="ภาพจำลอง: หน้าจอแรก กด More info">
-            <div class="t">Windows protected your PC</div>
-            <div class="muted">Microsoft Defender SmartScreen prevented an unrecognized app from starting.</div>
-            <span class="link hl">More info</span>
-            <span class="tip">① กดตรงนี้</span>
-            <div class="row"><span class="btn dim">Don't run</span></div>
-          </div>
-          <div class="arrow">→</div>
-          <div class="ss" aria-label="ภาพจำลอง: หน้าจอที่สอง กด Run anyway">
-            <div class="t">Windows protected your PC</div>
-            <div class="muted">App: KP-Race-Engineer-Setup.exe<br>Publisher: Unknown publisher</div>
-            <div class="row"><span class="btn hl">Run anyway</span><span class="btn dim">Don't run</span></div>
-            <span class="tip" style="text-align:right">② แล้วกดตรงนี้</span>
+    <div class="tabs" role="tablist" aria-label="เลือกวิธีติดตั้ง">
+      <button role="tab" id="tab-store" aria-controls="panel-store" aria-selected="true">Microsoft Store</button>
+      <button role="tab" id="tab-exe" aria-controls="panel-exe" aria-selected="false" tabindex="-1">ไฟล์ .exe</button>
+    </div>
+
+    <div role="tabpanel" id="panel-store" aria-labelledby="tab-store">
+      <h3 class="no-js-label">ทาง Microsoft Store</h3>
+      <div class="step">
+        <div class="num">1</div>
+        <div class="card">
+          <h3>กดปุ่ม "Get it from Microsoft"</h3>
+          <p>แอป Microsoft Store ในเครื่องจะเปิดหน้า KP Race Engineer ให้เอง (หรือเปิดแอป Store แล้วค้นหา <b class="latin">KP Race Engineer</b>)</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <div class="card">
+          <h3>กด "รับ" หรือ "Get"</h3>
+          <p>รอติดตั้งจนเสร็จ ไม่มีหน้าจอเตือน ไม่ต้องกดอะไรเพิ่ม</p>
+          <div class="pics">
+            <div class="msx" aria-label="ภาพจำลองหน้า Microsoft Store">
+              <img src="kp_logo.png" alt="">
+              <div><div class="n latin">KP Race Engineer</div><div class="p">Joonchun · Utilities &amp; tools · Free</div><span class="b hl">Get</span><span class="tip">กดตรงนี้</span></div>
+            </div>
           </div>
         </div>
-        <p class="note" style="margin-top:10px">ภาพจำลอง หน้าจอจริงอาจต่างเล็กน้อยตามรุ่นของ Windows</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <div class="card">
+          <h3>กด "เปิด" หรือหาในเมนู Start</h3>
+          <p>ครั้งต่อไปโปรแกรมเปิดพร้อม Windows และรอที่ถาดระบบ ไม่อยากให้เปิดเอง ปิดได้ที่ <b class="latin">Settings → Apps → Startup</b></p>
+        </div>
       </div>
     </div>
 
+    <div role="tabpanel" id="panel-exe" aria-labelledby="tab-exe" hidden>
+      <h3 class="no-js-label">ทางไฟล์ .exe</h3>
+      <div class="step">
+        <div class="num">1</div>
+        <div class="card">
+          <h3>กด "ดาวน์โหลด .exe" แล้วเปิดไฟล์ที่ได้</h3>
+          <p>ไฟล์ชื่อ <b class="latin">KP-Race-Engineer-Setup.exe</b> อยู่ในโฟลเดอร์ Downloads</p>
+          <p class="note">ถ้าเบราว์เซอร์ขึ้นว่าไฟล์นี้ "ไม่ค่อยมีคนดาวน์โหลด" ให้กด <b>⋯</b> แล้วเลือก <b>Keep / เก็บไว้</b> เพราะโปรแกรมใหม่ยังมีคนโหลดไม่มาก ไม่ใช่ไวรัส</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <div class="card">
+          <h3>ถ้าขึ้นหน้าจอสีฟ้า "Windows protected your PC"</h3>
+          <p>กด <b>More info</b> แล้วกด <b>Run anyway</b> จากนั้นกดติดตั้งตามปกติ</p>
+          <p class="note">อยากข้ามหน้าจอนี้? ติดตั้งจาก Microsoft Store แทนได้</p>
+          <div class="pics">
+            <div class="ss" aria-label="ภาพจำลอง: หน้าจอแรก กด More info">
+              <div class="t">Windows protected your PC</div>
+              <div class="muted">Microsoft Defender SmartScreen prevented an unrecognized app from starting.</div>
+              <span class="link hl">More info</span>
+              <span class="tip">① กดตรงนี้</span>
+              <div class="row"><span class="btnx dim">Don't run</span></div>
+            </div>
+            <div class="arrow" aria-hidden="true">→</div>
+            <div class="ss" aria-label="ภาพจำลอง: หน้าจอที่สอง กด Run anyway">
+              <div class="t">Windows protected your PC</div>
+              <div class="muted">App: KP-Race-Engineer-Setup.exe<br>Publisher: Unknown publisher</div>
+              <div class="row"><span class="btnx hl">Run anyway</span><span class="btnx dim">Don't run</span></div>
+              <span class="tip" style="text-align:right">② แล้วกดตรงนี้</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="both">ทั้งสองทาง ทำขั้นนี้ด้วย</p>
     <div class="step important" id="spotter">
-      <div class="num">3</div>
+      <div class="num">!</div>
       <div class="card">
         <span class="must">สำคัญมาก ห้ามข้าม</span>
         <h3>ปิด Spotter ภาษาอังกฤษของ iRacing</h3>
-        <div class="why">ถ้าไม่ปิด: ตอนรถมาข้างๆ จะได้ยิน <b>"Car left"</b> กับ <b>"รถซ้าย"</b> พูดทับกัน
-          ฟังไม่ทันทั้งสองภาษา และเสียงไทยจะถูกกลบ ทำครั้งเดียว เกมจำไว้ตลอด</div>
-        <p>ใน iRacing: <b class="latin">Settings → Audio → AI Spotter</b> → ปิดสวิตช์ <b class="latin">Enable Spotter</b> ให้เป็น <b class="latin">Off</b></p>
+        <div class="why">ถ้าไม่ปิด: ตอนรถมาข้างๆ จะได้ยิน <b>"Car left"</b> กับ <b>"รถซ้าย"</b> พูดทับกัน ฟังไม่ทันทั้งสองภาษา ทำครั้งเดียว เกมจำไว้ตลอด</div>
+        <p style="margin-top:10px">ใน iRacing: <b class="latin">Settings → Audio → AI Spotter</b> → ปิดสวิตช์ <b class="latin">Enable Spotter</b> ให้เป็น <b class="latin">Off</b></p>
         <div class="pics">
           <div class="ir" aria-label="ภาพจำลอง: Settings → Audio → AI Spotter ปิด Enable Spotter">
             <div class="top">⚙ SETTINGS</div>
-            <div class="tabs"><span>Driving</span><span>Keybinds</span><span>Interface</span><span>Display</span><span>Graphics</span><b>Audio</b></div>
+            <div class="tabsx"><span>Driving</span><span>Keybinds</span><span>Interface</span><span>Display</span><span>Graphics</span><b>Audio</b></div>
             <div class="body">
               <div class="menu">Main Audio<br>Voice Chat<br><span class="on">• AI Spotter</span></div>
               <div class="pane">
@@ -278,51 +536,109 @@
             </div>
           </div>
         </div>
-        <p class="note" style="margin-top:10px">ภาพจำลองจากหน้าตั้งค่าจริงของ iRacing (หรือปิดแค่ <b class="latin">Spotter Voice</b> ก็ได้)</p>
+        <p class="note" style="margin-top:10px">หรือปิดแค่ <b class="latin">Spotter Voice</b> ก็ได้</p>
       </div>
     </div>
   </div>
 </section>
 
-<section>
+<section id="community">
   <div class="wrap">
-    <h2>เริ่มใช้งาน</h2>
-    <div class="grid">
-      <div class="card"><h3>1. เปิดโปรแกรม กด "เริ่ม"</h3><p>กด "ทดสอบเสียง" ก่อนก็ได้ ว่าได้ยินชัดในหูฟัง</p></div>
-      <div class="card" style="border-color: var(--warn)"><h3>🔇 ปิด Spotter ในเกมแล้วหรือยัง?</h3><p>เช็กอีกครั้งก่อนลงแข่ง ถ้ายังได้ยินเสียงอังกฤษ <a href="#spotter">ดูวิธีปิด</a></p></div>
-      <div class="card"><h3>2. เข้าเกม แล้วขับได้เลย</h3><p>โปรแกรมเชื่อมต่อกับ iRacing เอง ย่อหน้าต่างไว้ได้</p></div>
-      <div class="card"><h3>3. อัปเดตในโปรแกรม</h3><p>มีเวอร์ชันใหม่ โปรแกรมจะบอกเอง กด "อัปเดตเลย" ครั้งเดียว ไม่ต้องโหลดใหม่</p></div>
+    <div class="head">
+      <div class="eyebrow">เริ่มใช้งาน</div>
+      <h2>เปิดโปรแกรม เข้าเกม แล้วขับได้เลย</h2>
     </div>
-    <p style="margin-top:26px">เจอปัญหา อยากให้เรียกชื่อคุณ หรือมีคำแนะนำ? กด <b>"ติดต่อผู้พัฒนา"</b> ในโปรแกรม หรือมาคุยกันใน Discord</p>
-    <a class="discord" href="https://discord.gg/VWh5GcUEbj" target="_blank" rel="noopener">
-      <img src="discord.png" alt="" aria-hidden="true">เข้าร่วม Discord
-    </a>
+    <div class="grid4">
+      <div class="card"><h3>1. กด "เริ่ม"</h3><p>กด "ทดสอบเสียง" ก่อนก็ได้ ว่าได้ยินชัดในหูฟัง</p></div>
+      <div class="card"><h3>2. เข้า iRacing</h3><p>โปรแกรมเชื่อมต่อเกมเอง ย่อหน้าต่างไว้ได้</p></div>
+      <div class="card"><h3>3. เลือกชื่อคุณ</h3><p>หน้าเสียงวิศวกร ค้นหาชื่อแล้วกดเลือก</p></div>
+      <div class="card"><h3>4. อัปเดตเอง</h3><p>รุ่น Store อัปเดตผ่าน Store รุ่น .exe โปรแกรมบอกเมื่อมีเวอร์ชันใหม่</p></div>
+    </div>
+    <p style="margin:34px 0 0">เจอปัญหา อยากให้เรียกชื่อคุณ หรือมีคำแนะนำ? กด <b>"ติดต่อผู้พัฒนา"</b> ในโปรแกรม หรือมาคุยกันที่นี่</p>
+    <div class="community">
+      <a class="card join dc" href="https://discord.gg/VWh5GcUEbj" target="_blank" rel="noopener">
+        <span class="logo"><img src="discord.png" alt=""></span>
+        <span><b>Discord ของ KP Race Engineer</b>ข่าวเวอร์ชันใหม่ ถามวิธีใช้ แจ้งปัญหา</span>
+        <span class="go-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="card join fbk" href="https://www.facebook.com/share/g/19uLmsMEWW/" target="_blank" rel="noopener">
+        <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V9c0-.6.4-1 1-1z"/></svg></span>
+        <span><b>iRacing Community Thailand</b>กลุ่ม Facebook ของคนไทยที่ขับ iRacing</span>
+        <span class="go-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
   </div>
 </section>
 
+<!-- จุดโปรโมท 5: แถบปิดท้าย ชวนติดตั้งจาก Store อีกครั้ง -->
+<section class="closing">
+  <div class="wrap">
+    <img class="mark" src="kp_logo.png" alt="">
+    <h2>พร้อมให้วิศวกรพูดไทยกับคุณแล้ว</h2>
+    <p class="lead" style="margin:12px auto 0">ฟรี ติดตั้งจาก Microsoft Store ได้เลยวันนี้</p>
+    <div class="get">
+      <a class="badge-link store-link" href="https://apps.microsoft.com/detail/9P68GB0S7SFK?mode=direct" rel="noopener">
+        <img src="img/ms-store-badge.svg" alt="ติดตั้งจาก Microsoft Store" width="168" height="56">
+      </a>
+      <a class="btn ghost" href="https://kp-download.kp-race-engineer.workers.dev/setup" rel="nofollow">ดาวน์โหลด .exe</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
 <footer>
   <div class="wrap">
-    KP Race Engineer · ใช้กับ iRacing บน Windows · ไม่ได้เกี่ยวข้องกับ iRacing.com Motorsport Simulations<br>
-    ปุ่มดาวน์โหลดนับจำนวนครั้ง โดยเก็บแค่ประเทศ ผู้ให้บริการเน็ต และชนิดเบราว์เซอร์ ไม่เก็บ IP ไม่ใช้คุกกี้ ลบเองหลัง 1 ปี
+    KP Race Engineer · ใช้กับ iRacing บน Windows · ไม่ได้เกี่ยวข้องกับ iRacing.com Motorsport Simulations · Microsoft Store เป็นเครื่องหมายการค้าของ Microsoft<br>
+    ปุ่มดาวน์โหลด .exe นับจำนวนครั้ง โดยเก็บแค่ประเทศ ผู้ให้บริการเน็ต และชนิดเบราว์เซอร์ ไม่เก็บ IP ไม่ใช้คุกกี้ ลบเองหลัง 1 ปี · <a href="privacy.html">นโยบายความเป็นส่วนตัว</a>
   </div>
 </footer>
 
 <script>
-  // เลขเวอร์ชัน ขนาด และวันที่ของตัวล่าสุด (ปุ่มดาวน์โหลดใช้ได้แม้โหลดข้อมูลนี้ไม่ได้)
+  // แท็บวิธีติดตั้ง (กดเลือกเอง ไม่หมุนเอง)
+  (() => {
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    const pick = (t) => {
+      tabs.forEach((x) => {
+        const on = x === t;
+        x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1;
+        document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
+      });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => pick(t));
+      t.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+        pick(n); n.focus();
+      });
+    });
+  })();
+
+  // กล่องวิทยุบน hero: วนคำที่วิศวกรพูดจริง (หยุดเมื่อผู้ใช้ตั้งค่าลดการเคลื่อนไหว)
+  (() => {
+    const lines = ["รถซ้าย", "ซ้ายเคลียร์", "ธงเหลือง, ระวังด้วย", "ห่างคันหน้า สาม จุด สอง วินาที", "น้ำมันเหลือ สอง รอบ", "ทำเวลาดีที่สุดใหม่", "ธงขาว, รอบสุดท้ายแล้ว", "จบอันดับ หก เยี่ยมมาก"];
+    const el = document.getElementById("say");
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let i = 0;
+    setInterval(() => {
+      el.classList.add("out");
+      setTimeout(() => { i = (i + 1) % lines.length; el.textContent = lines[i]; el.classList.remove("out"); }, 260);
+    }, 2600);
+  })();
+
+  // เลขเวอร์ชันและวันที่ของตัว .exe ล่าสุด (ปุ่มใช้ได้แม้โหลดข้อมูลนี้ไม่ได้)
   (async () => {
     try {
       const r = await fetch("https://api.github.com/repos/kpearth/kp-race-engineer-releases/releases/latest");
       if (!r.ok) return;
       const rel = await r.json();
-      const exe = (rel.assets || []).find(a => a.name === "KP-Race-Engineer-Setup.exe");
       const ver = String(rel.tag_name || "").replace(/^v/, "").replace(/[^0-9.]/g, "").slice(0, 20);   // OBS-28
-      const mb = exe ? (exe.size / 1048576).toFixed(0) + " MB" : "";
       const d = rel.published_at ? new Date(rel.published_at).toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "numeric" }) : "";
       // OBS-28: build with textContent only (API data never parsed as HTML)
       const meta = document.getElementById("meta");
-      const parts = ["สำหรับ Windows 10 / 11"];
+      const parts = ["ฟรี", "Windows 10 / 11"];
       if (ver) { const b = document.createElement("b"); b.textContent = ver; parts.push(["เวอร์ชัน ", b]); }
-      if (mb) parts.push(mb);
       if (d) parts.push("อัปเดต " + d);
       meta.textContent = "";
       parts.forEach((p, i) => { if (i) meta.append(" · "); [].concat(p).forEach((x) => meta.append(x)); });
